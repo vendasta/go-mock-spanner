@@ -6,8 +6,9 @@ import (
 	"time"
 
 	"github.com/cenkalti/backoff/v4"
-	"github.com/docker/go-connections/nat"
+	"github.com/moby/moby/api/types/network"
 	"github.com/testcontainers/testcontainers-go"
+	"github.com/testcontainers/testcontainers-go/log"
 	"github.com/testcontainers/testcontainers-go/wait"
 )
 
@@ -18,7 +19,7 @@ type Instance struct {
 }
 
 // Port returns the mapped port of the underlying container.
-func (r *Instance) Port(ctx context.Context) (nat.Port, error) {
+func (r *Instance) Port(ctx context.Context) (network.Port, error) {
 	r.t.Helper()
 
 	return r.container.MappedPort(ctx, "9010")
@@ -55,7 +56,7 @@ func NewInstance(ctx context.Context, t *testing.T) (*Instance, error) {
 			},
 			Started: true,
 			Reuse:   false,
-			Logger:  testcontainers.TestLogger(t),
+			Logger:  log.TestLogger(t),
 		})
 	})
 
